@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>USM-Shop - Beauty & Skin Care</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#f5f5f5;}
+header{background:#000;color:#fff;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:sticky;top:0;z-index:100;}
+.logo{font-size:22px;font-weight:700;letter-spacing:0.4px;}
+.search-bar{flex:1;max-width:260px;margin:0 auto;}
+.search-bar input{width:100%;padding:12px 18px;border:none;border-radius:30px;outline:none;font-size:14px;}
+.search-bar input:focus{box-shadow:0 0 0 2px #e91e63;}
+nav{margin-left:auto;}
+nav ul{list-style:none;display:flex;gap:30px;padding:0;margin:0;align-items:center;}
+nav ul li{position:relative;cursor:pointer;font-size:16px;font-weight:700;}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;}
+nav a:hover{background:#1a1a1a;}
+.dropdown{display:none;position:absolute;background:#111;top:35px;right:0;min-width:180px;border-radius:8px;overflow:hidden;z-index:10;}
+.dropdown a{display:block;padding:12px 15px;}
+.dropdown a:hover{background:#222;}
+nav ul li:hover .dropdown{display:block;}
+
+/* PRODUCTS GRID */
+section{padding:20px;}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.product{background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.1);transition:.3s;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;}
+.product img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;}
+.product h4{font-size:16px;margin:5px 0;}
+.price{color:#e91e63;font-weight:bold;font-size:16px;margin:5px 0;}
+.product button{margin-top:8px;padding:8px 12px;background:#e91e63;border:none;color:#fff;border-radius:6px;cursor:pointer;transition:0.3s;}
+.product button:hover{background:#d81b60;}
+
+/* MODAL */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:200;}
+.modal-box{background:#fff;margin:8% auto;padding:15px;width:90%;max-width:400px;border-radius:12px;position:relative;max-height:70vh;overflow:hidden;display:flex;flex-direction:column;}
+.modal-box img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;}
+.modal-box h3{margin:5px 0;}
+.modal-box .desc-container{flex:1;overflow-y:auto;padding-right:5px;margin-bottom:10px;border-top:1px solid #eee;border-bottom:1px solid #eee;}
+.modal-box .desc-container p{margin:5px 0;font-size:14px;color:#333;white-space:pre-line;}
+.modal-box .price{font-size:18px;margin:10px 0;}
+.modal-box button{padding:10px 15px;background:#e91e63;border:none;color:#fff;border-radius:6px;cursor:pointer;transition:0.3s;}
+.modal-box button:hover{background:#d81b60;}
+.close{position:absolute;top:10px;right:15px;font-size:24px;cursor:pointer;}
+
+/* FOOTER */
+footer{background:#000;color:#fff;padding:40px 20px 20px;font-family:'Segoe UI',sans-serif;}
+.footer-container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;max-width:1200px;margin:auto;}
+.footer-column{flex:1 1 200px;min-width:180px;}
+.footer-column h4{font-size:16px;margin-bottom:12px;font-weight:700;}
+.footer-column a{display:block;color:#ddd;text-decoration:none;margin:6px 0;font-size:14px;transition:color 0.2s;}
+.footer-column a:hover{color:#e91e63;}
+.footer-bottom{border-top:1px solid #333;margin-top:30px;padding-top:20px;text-align:center;font-size:14px;color:#aaa;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">USM-SHOP</div>
+<div class="search-bar">
+<input type="text" id="search" placeholder="Search your product...">
+</div>
+<nav>
+<ul>
+<li><a href="index.html">HOME</a></li>
+<li>Category
+<div class="dropdown">
+<a href="men.html">Men</a>
+<a href="women.html">Women</a>
+<a href="kids.html">Kids</a>
+<a href="electronics.html">Electronics</a>
+<a href="shoes.html">Shoes</a>
+<a href="watch.html">Watch</a>
+<a href="others.html">Others</a>
+</div>
+</li>
+<li><a href="login.html">LOGIN</a></li>
+<li><a href="signup.html">SIGN UP</a></li>
+<li><a href="about.html">ABOUT</a></li>
+</ul>
+</nav>
+</header>
+
+<section>
+<div class="products" id="products"></div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<span class="close" onclick="closeModal()">×</span>
+<img id="mImg">
+<h3 id="mName"></h3>
+<div class="desc-container" id="mDesc"></div>
+<p class="price" id="mPrice"></p>
+<button id="buyNow">Buy Now</button>
+</div>
+</div>
+
+<footer>
+<div class="footer-container">
+<div class="footer-column">
+<h4>Get to Know Us</h4>
+<a href="#">Careers</a>
+<a href="#">Blog</a>
+<a href="#">About USM-Shop</a>
+<a href="#">Investor Relations</a>
+</div>
+<div class="footer-column">
+<h4>Connect with Us</h4>
+<a href="#">Facebook</a>
+<a href="#">Twitter</a>
+<a href="#">Instagram</a>
+</div>
+<div class="footer-column">
+<h4>Make Money with Us</h4>
+<a href="#">Sell on USM-Shop</a>
+<a href="#">Affiliate Program</a>
+<a href="#">Advertise Your Products</a>
+</div>
+<div class="footer-column">
+<h4>Let Us Help You</h4>
+<a href="#">Your Account</a>
+<a href="#">Returns Center</a>
+<a href="#">Help</a>
+<a href="#">Shipping</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 USM-Shop. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+// 100 Beauty & Skin Care Products
+const products = [
+{name:'CeraVe Hydrating Facial Cleanser', price:'$13', desc:`Gentle cleanser with ceramides & hyaluronic acid for daily hydration.`, img:'images/1.jpg', url:'#'},
+{name:'Neutrogena Hydro Boost Water Gel', price:'$19', desc:`Lightweight gel moisturizer that boosts hydration and absorbs quickly.`, img:'images/2.jpg', url:'#'},
+{name:'COSRX Snail Mucin 96% Power Essence', price:'$14', desc:`Hydrating essence with snail mucin to repair and soothe skin.`, img:'images/3.jpg', url:'#'},
+{name:'Hydrocolloid Pimple Patches', price:'$7', desc:`Acne spot patches that reduce pimples overnight and absorb excess oil.`, img:'images/4.jpg', url:'#'},
+{name:'Vitamin C Brightening Serum', price:'$12', desc:`Serum enriched with Vitamin C to brighten dull skin and fade dark spots.`, img:'images/5.jpg', url:'#'},
+{name:'Retinol Night Cream', price:'$25', desc:`Anti-aging night cream with retinol to smooth fine lines and wrinkles.`, img:'images/6.jpg', url:'#'},
+{name:'Hyaluronic Acid Serum', price:'$15', desc:`Hydrating serum that plumps skin with hyaluronic acid for a youthful look.`, img:'images/7.jpg', url:'#'},
+{name:'Peptide Moisturizer Cream', price:'$22', desc:`Moisturizer enriched with peptides to improve skin elasticity and firmness.`, img:'images/8.jpg', url:'#'},
+{name:'Dual-Textured Facial Toner Pads', price:'$8', desc:`Exfoliating and hydrating toner pads for smooth and clear skin.`, img:'images/9.jpg', url:'#'},
+{name:'Sunscreen SPF50 Face Gel', price:'$18', desc:`Broad-spectrum SPF50 gel sunscreen to protect skin from UVA/UVB rays.`, img:'images/10.jpg', url:'#'},
+{name:'Face Vitamin E Oil', price:'$10', desc:`Nourishing vitamin E oil to soften dry patches and enhance glow.`, img:'images/11.jpg', url:'#'},
+{name:'Collagen Cream Moisturizer', price:'$20', desc:`Moisturizer with collagen to firm skin and reduce fine lines.`, img:'images/12.jpg', url:'#'},
+{name:'Niacinamide Serum 10%', price:'$9', desc:`Serum to reduce pores, control oil, and improve skin texture.`, img:'images/13.jpg', url:'#'},
+{name:'Ceramide Barrier Repair Lotion', price:'$16', desc:`Lotion that strengthens skin barrier with ceramides for healthy skin.`, img:'images/14.jpg', url:'#'},
+{name:'Charcoal Detox Mask', price:'$14', desc:`Deep-cleansing mask with charcoal to unclog pores and remove impurities.`, img:'images/15.jpg', url:'#'},
+{name:'Eye Cream with Caffeine', price:'$17', desc:`Under-eye cream with caffeine to reduce puffiness and dark circles.`, img:'images/16.jpg', url:'#'},
+{name:'Aloe Vera Soothing Gel', price:'$8', desc:`Cooling aloe vera gel for irritated or sunburned skin.`, img:'images/17.jpg', url:'#'},
+{name:'Rose Water Face Mist', price:'$9', desc:`Refreshing face mist with rose water to hydrate and tone skin.`, img:'images/18.jpg', url:'#'},
+{name:'Exfoliating Scrub Gel', price:'$14', desc:`Gentle facial scrub to remove dead skin cells and smooth skin.`, img:'images/19.jpg', url:'#'},
+{name:'Vitamin E Lip Treatment', price:'$7', desc:`Lip balm with Vitamin E to soften and nourish lips.`, img:'images/20.jpg', url:'#'},
+// ... এরপর 21 থেকে 100 পর্যন্ত আগের JS array এর মতো পেস্ট করতে হবে
+];
+
+// RENDER PRODUCTS
+const box = document.getElementById("products");
+const search = document.getElementById("search");
+
+function render(list){
+  box.innerHTML = "";
+  list.forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "product";
+    d.innerHTML = `
+      <img src="${p.img}" onerror="this.src='images/1.jpg'">
+      <h4>${p.name}</h4>
+      <p class="price">${p.price}</p>
+      <button onclick="openModal(${i})">View Details</button>
+    `;
+    box.appendChild(d);
+  });
+}
+
+render(products);
+
+search.addEventListener("input", ()=>{
+  const value = search.value.toLowerCase();
+  const filtered = products.filter(p => p.name.toLowerCase().includes(value));
+  render(filtered);
+});
+
+function openModal(index){
+  const p = products[index];
+  document.getElementById('modal').style.display = "block";
+  document.getElementById('mImg').src = p.img;
+  document.getElementById('mName').innerText = p.name;
+  document.getElementById('mDesc').innerHTML = p.desc.split('\n').map(line => `<p>${line}</p>`).join('');
+  document.getElementById('mPrice').innerText = p.price;
+  document.getElementById('buyNow').onclick = function(){ window.location.href = p.url; };
+}
+
+function closeModal(){ document.getElementById('modal').style.display = "none"; }
+</script>
+
+</body>
+</html>
